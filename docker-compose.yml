@@ -1,13 +1,32 @@
-version: '3.3.3'
-
 services:
   dankdomain:
     image: dankdomain
     build:
       context: .
       dockerfile: ./Dockerfile
+    init: true
+    restart: unless-stopped
     environment:
       NODE_ENV: production
+      LANG: C.UTF-8
+      TERM: xterm-256color
     ports:
-      - 1939:1939
-      - 1986:1986
+      - "1939:1939"
+      - "1986:1986"
+    volumes:
+      - dd_users:/usr/games/dankdomain/game/users
+      - dd_tavern:/usr/games/dankdomain/game/files/tavern
+      - dd_user_files:/usr/games/dankdomain/game/files/user
+      # Optional: mount TLS certificates to enable HTTPS/WSS on port 1939
+      # - ./game/portal/cert.pem:/usr/games/dankdomain/game/portal/cert.pem:ro
+      # - ./game/portal/key.pem:/usr/games/dankdomain/game/portal/key.pem:ro
+      # Optional: mount custom network/SMTP configs or media packs
+      # - ./game/etc/network.json:/usr/games/dankdomain/game/etc/network.json:ro
+      # - ./game/etc/smtp.json:/usr/games/dankdomain/game/etc/smtp.json:ro
+      # - ./game/portal/static/images:/usr/games/dankdomain/game/portal/static/images:ro
+      # - ./game/portal/static/sounds:/usr/games/dankdomain/game/portal/static/sounds:ro
+
+volumes:
+  dd_users:
+  dd_tavern:
+  dd_user_files:

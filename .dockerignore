@@ -1,9 +1,34 @@
+# Version control, editor, CI, and docs
+.git
+.github
+.vscode
+*.md
+LICENSE
+mame
+Dockerfile
+docker-compose*.yml
+/*.sh
+
+# Dependencies and build artifacts (rebuilt cleanly in Docker)
+node_modules
+**/*.map
+**/tsconfig.tsbuildinfo
+game/**/*.js
+!game/portal/static/sw.js
+game/portal/static/bundle.js*
+
+# Secrets and local host configuration (mount via Docker Compose if needed)
+**/*.pem
+game/etc/network.json
+game/etc/smtp.json
+game/portal/.config
+
+# Runtime game data and logs
 game/files/auto-message.txt
 game/files/border.txt
 game/files/tavern/*.txt
-game/files/user
+game/files/user/*
+!game/files/user/readme.txt
 game/files/winners.txt
-game/users/.*
-game/users/arguments.json
-game/users/callers.json
-game/users/dankdomain.sql*
+game/users/*
+!game/users/readme.txt
