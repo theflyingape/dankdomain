@@ -69,6 +69,7 @@ RUN npm prune --omit=dev --ignore-scripts --offline --no-audit \
               node_modules/node-pty/deps \
               node_modules/node-pty/third_party \
               node_modules/better-sqlite3/deps \
+    && chmod -R go-w package.json node_modules game \
     && node -e "require('node-pty'); require('better-sqlite3'); require('net-keepalive')"
 
 # ---------------------------------------------------------------------------
