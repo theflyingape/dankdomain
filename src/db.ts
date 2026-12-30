@@ -260,6 +260,12 @@ module db {
 
         run(sql, false, user.password, user.rings.toString())
     }
+
+    export function close() {
+        if (sqlite3 && sqlite3.open) {
+            sqlite3.close()
+        }
+    }
 }
 
 export = db

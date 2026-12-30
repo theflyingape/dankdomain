@@ -16,10 +16,22 @@ process.on('uncaughtException', (err, origin) => {
     console.error(origin, err)
 })
 
-process.on('SIGINT', () => {
-    console.log(` → signaled to interrupt: shutting down ${process.title}`)
+let shuttingDown = false
+let watcher: chokidar.FSWatcher
+function shutdown(reason: string) {
+    if (shuttingDown) return
+    shuttingDown = true
+    console.log(` → signaled to ${reason}: shutting down ${process.title}`)
+    for (const pid in sessions) {
+        try { sessions[pid]?.destroy() } catch { }
+    }
+    try { watcher?.close() } catch { }
+    try { db.close() } catch { }
     process.exit(0)
-})
+}
+
+process.on('SIGINT', () => shutdown('interrupt'))
+process.on('SIGTERM', () => shutdown('terminate'))
 
 process.title = 'DDnet'
 console.log(`Dank Domain (${process.title}) started on ${process.platform} #${process.pid}`)
@@ -616,7 +628,7 @@ dns.lookup(network.address, (err, addr, family) => {
     }
 })
 
-chokidar.watch(pathTo('users', 'save.json'), { awaitWriteFinish: true })
+watcher = chokidar.watch(pathTo('users', 'save.json'), { awaitWriteFinish: true })
     .on('add', (path, stats) => {
         try {
             let user = db.fillUser(null, Object.assign({}, JSON.parse(fs.readFileSync(path).toString())))

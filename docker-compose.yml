@@ -4,12 +4,14 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
+      target: runtime
     init: true
     restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      LANG: C.UTF-8
-      TERM: xterm-256color
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
     ports:
       - "1939:1939"
       - "1986:1986"
@@ -17,12 +19,18 @@ services:
       - dd_users:/usr/games/dankdomain/game/users
       - dd_tavern:/usr/games/dankdomain/game/files/tavern
       - dd_user_files:/usr/games/dankdomain/game/files/user
+      # Note: Optional host bind-mounts below are read by UID 1000 (node).
+      # Ensure mounted files are readable by UID 1000; unreadable key.pem or
+      # smtp.json silently fall back to HTTP or default local passwords.
+      #
       # Optional: mount TLS certificates to enable HTTPS/WSS on port 1939
       # - ./game/portal/cert.pem:/usr/games/dankdomain/game/portal/cert.pem:ro
       # - ./game/portal/key.pem:/usr/games/dankdomain/game/portal/key.pem:ro
-      # Optional: mount custom network/SMTP configs or media packs
+      # Optional: mount custom network/SMTP/sysop configs or media packs
+      # (set "address": "0.0.0.0" in network.json so published ports are reachable)
       # - ./game/etc/network.json:/usr/games/dankdomain/game/etc/network.json:ro
       # - ./game/etc/smtp.json:/usr/games/dankdomain/game/etc/smtp.json:ro
+      # - ./game/etc/sysop.json:/usr/games/dankdomain/game/etc/sysop.json:ro
       # - ./game/portal/static/images:/usr/games/dankdomain/game/portal/static/images:ro
       # - ./game/portal/static/sounds:/usr/games/dankdomain/game/portal/static/sounds:ro
 

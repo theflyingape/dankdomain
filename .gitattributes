@@ -1,1 +1,7 @@
 *.sh text eol=lf
+*.yml text eol=lf
+*.service text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+.npmrc text eol=lf
+.nvmrc text eol=lf

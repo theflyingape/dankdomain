@@ -17,6 +17,12 @@ game/**/*.js
 !game/portal/static/sw.js
 game/portal/static/bundle.js*
 
+# Optional downloaded media packs (mount via Docker Compose if needed)
+game/portal/static/images/*
+!game/portal/static/images/readme.txt
+game/portal/static/sounds/*
+!game/portal/static/sounds/readme.txt
+
 # Secrets and local host configuration (mount via Docker Compose if needed)
 **/*.pem
 game/etc/network.json
@@ -24,8 +30,6 @@ game/etc/smtp.json
 game/portal/.config
 
 # Runtime game data and logs
-game/files/auto-message.txt
-game/files/border.txt
 game/files/tavern/*.txt
 game/files/user/*
 !game/files/user/readme.txt

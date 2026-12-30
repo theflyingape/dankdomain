@@ -382,7 +382,8 @@ module Tavern {
                             `"Never rub another man\'s rhubarb!"`][dice(3, 0)], -3000)
 
                         PC.load($.barkeep)
-                        let trophy = JSON.parse(fs.readFileSync(mantle).toString())
+                        let trophy = { who: '_TAX', weapon: 'Needle' }
+                        try { Object.assign(trophy, JSON.parse(fs.readFileSync(mantle).toString())) } catch { }
                         $.barkeep.user.toWC = uint($.barkeep.weapon.wc / 5)
                         if ($.barkeep.weapon.wc < Weapon.merchant.length)
                             $.barkeep.toWC += int((Weapon.merchant.length - $.barkeep.weapon.wc) / 10) + 1

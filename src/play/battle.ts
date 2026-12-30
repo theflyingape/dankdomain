@@ -902,7 +902,8 @@ module Battle {
                     news(`\tdefeated ${$.barkeep.user.handle}`)
                     vt.wall($.player.handle, `defeated ${$.barkeep.user.handle}`)
 
-                    let trophy = JSON.parse(fs.readFileSync(mantle).toString())
+                    let trophy = { who: '_TAX', weapon: 'Needle' }
+                    try { Object.assign(trophy, JSON.parse(fs.readFileSync(mantle).toString())) } catch { }
                     Weapon.equip($.barkeep, trophy.weapon)
                     let credit = new Coin($.barkeep.weapon.value)
                     credit.value = tradein(credit.value, $.online.cha)

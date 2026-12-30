@@ -4,22 +4,24 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
+      target: debug
     init: true
-    environment:
-      NODE_ENV: development
-      LANG: C.UTF-8
-      TERM: xterm-256color
+    restart: "no"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
     ports:
       - "1939:1939"
       - "1986:1986"
-      - "9229:9229"
+      - "127.0.0.1:9229:9229"
     volumes:
-      - dd_users:/usr/games/dankdomain/game/users
-      - dd_tavern:/usr/games/dankdomain/game/files/tavern
-      - dd_user_files:/usr/games/dankdomain/game/files/user
-    command: ["node", "--inspect=0.0.0.0:9229", "game/portal/app"]
+      - dd_debug_users:/usr/games/dankdomain/game/users
+      - dd_debug_tavern:/usr/games/dankdomain/game/files/tavern
+      - dd_debug_user_files:/usr/games/dankdomain/game/files/user
 
 volumes:
-  dd_users:
-  dd_tavern:
-  dd_user_files:
+  dd_debug_users:
+  dd_debug_tavern:
+  dd_debug_user_files:
